@@ -21,7 +21,7 @@ module.exports = async function scrapeProfile(userName) {
             await browser.close();
             return { success: false, message: 'Authentication failed' };
         }
-        
+
         await page.evaluate(async () => {
             for (let i = 0; i < 10; i++) {
                 window.scrollBy(0, window.innerHeight);
@@ -40,7 +40,7 @@ module.exports = async function scrapeProfile(userName) {
                 document.querySelector('span.text-body-small.v-align-middle')
             );
             const location = text(
-                document.querySelector('div.mt2 span.text-body-small')
+                document.querySelector('div.WToohVULxTQFyehTcCEwdpgKohsAoowefjc span.inline')
             );
 
             const website =
@@ -74,38 +74,42 @@ module.exports = async function scrapeProfile(userName) {
                     'button[aria-label^="Education"] div.inline-show-more-text--is-collapsed'
                 )
             );
-
-            const experiences = [];
-            const experienceSection = document.querySelector(
-                'section[id^="experience"]'
-            );
-
-            if (experienceSection) {
-                const items = experienceSection.querySelectorAll(
-                    'li.artdeco-list__item'
-                );
-
-                items.forEach(item => {
-                    const title = item.querySelector(
-                        'span[aria-hidden="true"]'
-                    )?.innerText.trim() || null;
-
-                    const company = item.querySelector(
-                        '.t-14.t-normal span'
-                    )?.innerText.trim() || null;
-
-                    const dateRange = item.querySelector(
-                        '.t-14.t-normal.t-black--light span'
-                    )?.innerText.trim() || null;
-
-                    if (title) {
-                        experiences.push({
-                            title,
-                            company,
-                            dateRange
+            const experienceAnchor = document.querySelector('#experience');
+            let experiences = [];
+            if (experienceAnchor) {
+                const experienceSection = experienceAnchor.closest('section');
+                if (experienceSection) {
+                    const experienceList = experienceSection.querySelector(':scope > div ul');
+                    if (experienceList) {
+                        const items = experienceList.querySelectorAll(':scope > li');
+                        items.forEach(item => {
+                            const title =
+                                item.querySelector('div.hoverable-link-text span[aria-hidden="true"]')
+                                    ?.innerText.trim() || null;
+                            const companyText =
+                                item.querySelector('span.t-14.t-normal span[aria-hidden="true"]')
+                                    ?.innerText.trim() || null;
+                            const dateRange =
+                                item.querySelector('.pvs-entity__caption-wrapper')
+                                    ?.innerText.trim() || null;
+                            const location =
+                                item.querySelector('span.t-14.t-normal.t-black--light span[aria-hidden="true"]')
+                                    ?.innerText.trim() || null;
+                            const description =
+                                item.querySelector('.inline-show-more-text span[aria-hidden="true"]')
+                                    ?.innerText.trim() || null;
+                            if (title) {
+                                experiences.push({
+                                    title,
+                                    company: companyText,
+                                    dateRange,
+                                    location,
+                                    description
+                                });
+                            }
                         });
                     }
-                });
+                }
             }
 
             const skills = [];

@@ -3,8 +3,7 @@ require('dotenv').config();
 
 module.exports = async () => {
     const browser = await puppeteer.launch({
-        // headless: "new",
-        headless: false,
+        headless: true,
         args: ['--no-sandbox']
     });
 
