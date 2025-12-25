@@ -1,8 +1,9 @@
 LinkedIn Profile Scraping – Documentation
 Objective: Extract structured LinkedIn profile data (name, headline, location, current company, website, connections, profile image, experience, education, skills) reliably using browser automation.
+
 Platform Handling: Used Puppeteer to render dynamic JavaScript content and access protected sections. Avoided static scraping due to lazy-loaded content.
-Authentication: Handled via login and session cookies.
-Verified authentication by checking redirect to /login.
+
+Authentication: Handled via login and session cookies. Verified authentication by checking redirect to /login.
 Cookies reused for subsequent requests to minimize logins.
 
 Pagination & Infinite Scrolling: Scrolled programmatically to load lazy content (experience, education, featured sections).
