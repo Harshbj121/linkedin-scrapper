@@ -1,20 +1,13 @@
 const express = require('express');
+const app = express();
+const cors = require('cors');
+const limiter = require('./limiter');
 const scrapeCompany = require('./companyData');
 const scrapeProfile = require('./profileData');
-const rateLimit = require('express-rate-limit');
-const cors = require('cors');
+const PORT = process.env.PORT || 3004;
 require('dotenv').config();
 
-const app = express();
-const PORT = process.env.PORT || 3004;
 
-const limiter = rateLimit({
-    windowMs: 60* 1000,
-    max: 5,
-    message: {
-        message: 'Too many requests. Please try again later.'
-    }
-});
 
 app.use(limiter);
 app.use(cors());
