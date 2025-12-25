@@ -52,14 +52,12 @@ module.exports = async function scrapeCompany(companyName) {
         });
         await browser.close();
         return {
-            success: true,
             count: employees.length,
             employees
         };
     } catch (err) {
         console.error("Error scraping company data:", err);
         return {
-            success: false,
             message: "Company scraping failed"
         };
     }

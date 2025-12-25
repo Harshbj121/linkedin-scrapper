@@ -140,7 +140,6 @@ module.exports = async function scrapeProfile(userName) {
         await browser.close();
 
         return {
-            success: true,
             profile
         };
 
@@ -149,7 +148,6 @@ module.exports = async function scrapeProfile(userName) {
         console.error("Error scraping profile:", err);
 
         return {
-            success: false,
             message: "Profile scraping failed"
         };
     }
